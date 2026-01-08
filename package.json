@@ -8,7 +8,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy": "ng build --configuration production --base-href /paymentg/ && npx angular-cli-ghpages --dir=dist/paymentg"
+    "deploy": "ng build --configuration production --base-href /paymentg/ && npx angular-cli-ghpages --dir=dist/paymentg/browser"
   },
   "prettier": {
     "printWidth": 100,
