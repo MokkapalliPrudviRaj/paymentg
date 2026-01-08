@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
+    <div class="flex items-center justify-center mb-6">
+      <div class="bg-green-100 p-3 rounded-full">
+        <lucide-icon [name]="ShieldCheck" class="w-8 h-8 text-green-600"></lucide-icon>
+      </div>
+    </div>
+
+    <h1 class="text-center mb-2">Confirm Payment</h1>
+    <p class="text-center text-gray-600 mb-8">Review your payment details</p>
+
+    @if (paymentService.paymentData(); as data) {
+      <div class="bg-gray-50 rounded-lg p-6 mb-6 space-y-4">
+        <div>
+          <p class="text-xs text-gray-500 mb-1">From Account</p>
+          <p class="font-mono">{{ data.fromAccount }}</p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-xs text-gray-500 mb-1">To Account</p>
+          <p class="font-mono">{{ data.toAccount }}</p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-xs text-gray-500 mb-1">Amount</p>
+          <p class="text-2xl font-semibold text-indigo-600">
+            ${{ (+data.amount).toFixed(2) }}
+          </p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-xs text-gray-500 mb-1">Remarks</p>
+          <p class="text-gray-700">{{ data.remarks || 'No Remarks' }}</p>
+        </div>
+      </div>
+    }
+
+    <form (submit)="confirmPayment()">
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-3 text-center">
+          Enter OTP to confirm transaction
+        </label>
+        <div class="flex gap-2 justify-center">
+          @for (digit of otp(); track $index) {
+            <input
+              #otpInput
+              type="text"
+              maxLength="1"
+              [value]="digit"
+              (input)="handleOtpChange($index, $event)"
+              (keydown)="handleKeyDown($index, $event)"
+              class="w-12 h-12 text-center border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none text-lg font-semibold"
+            />
+          }
+        </div>
+        @if (error()) {
+          <p class="mt-2 text-sm text-red-500 text-center">{{ error() }}</p>
+        }
+        <p class="mt-3 text-xs text-gray-500 text-center">
+          A 6-digit OTP has been sent to your registered mobile number
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <button
+          type="submit"
+          class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 font-medium"
+        >
+          <lucide-icon [name]="CheckCircle" class="w-5 h-5"></lucide-icon>
+          Confirm Payment
+        </button>
+        
+        <button
+          type="button"
+          (click)="router.navigate(['/'])"
+          class="w-full bg-white text-gray-700 py-3 rounded-lg border-2 border-gray-300 hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 font-medium"
+        >
+          <lucide-icon [name]="ArrowLeft" class="w-5 h-5"></lucide-icon>
+          Back to Edit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
+    
+    <div class="flex items-center justify-center mb-6">
+      <div class="bg-green-100 p-4 rounded-full">
+        <lucide-icon [name]="CheckCircle2" class="w-16 h-16 text-green-600"></lucide-icon>
+      </div>
+    </div>
+
+    <h1 class="text-center mb-2 text-green-600">Payment Successful!</h1>
+    <p class="text-center text-gray-600 mb-8">Your transaction has been completed</p>
+
+    @if (paymentData(); as data) {
+      <div class="bg-gray-50 rounded-lg p-6 mb-6 space-y-4">
+        <div class="text-center pb-4 border-b border-gray-200">
+          <p class="text-xs text-gray-500 mb-1">Transaction ID</p>
+          <p class="font-mono text-sm">{{ transactionId }}</p>
+        </div>
+
+        <div class="text-center pb-4 border-b border-gray-200">
+          <p class="text-xs text-gray-500 mb-1">Date & Time</p>
+          <p class="text-sm">{{ transactionDate }}</p>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-500 mb-1">From Account</p>
+          <p class="font-mono">{{ data.fromAccount }}</p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-xs text-gray-500 mb-1">To Account</p>
+          <p class="font-mono">{{ data.toAccount }}</p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-xs text-gray-500 mb-1">Amount Transferred</p>
+          <p class="text-3xl font-semibold text-green-600">
+            ${{ (+data.amount).toFixed(2) }}
+          </p>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+          <p class="text-xs text-gray-500 mb-1">Remarks</p>
+          <p class="text-gray-700">{{ displayRemarks }}</p>
+        </div>
+      </div>
+    }
+
+    <div class="space-y-3">
+      <button
+        (click)="handleDownloadReceipt()"
+        class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2 font-medium"
+      >
+        <lucide-icon [name]="Download" class="w-5 h-5"></lucide-icon>
+        Download Receipt
+      </button>
+
+      <button
+        (click)="handleNewPayment()"
+        class="w-full bg-white text-gray-700 py-3 rounded-lg border-2 border-gray-300 hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 font-medium"
+      >
+        <lucide-icon [name]="Home" class="w-5 h-5"></lucide-icon>
+        Make Another Payment
+      </button>
+    </div>
+  </div>
+</div>
